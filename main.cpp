@@ -64,7 +64,7 @@ bool readSeat(int& row, int& seat) {
 
     row = rowLetter - 'A';
     seat = input[1] - '1';
-    if (seat < 0 || seat >= kSeatsPerRow) {
+    if (row < 0 || row >= kRows || seat < 0 || seat >= kSeatsPerRow) {
         std::cout << "Numri i uleses duhet te jete nga 1 deri ne 8.\n";
     }
     return true;
@@ -76,7 +76,7 @@ void reserveSeat(Hall& hall) {
     if (!readSeat(row, seat)) {
         return;
     }
-    if (seat < 0 || seat >= kSeatsPerRow) {
+    if (row < 0 || row >= kRows || seat < 0 || seat >= kSeatsPerRow) {
         return;
     }
     if (hall[row][seat]) {
@@ -94,7 +94,7 @@ void cancelReservation(Hall& hall) {
     if (!readSeat(row, seat)) {
         return;
     }
-    if (seat < 0 || seat >= kSeatsPerRow) {
+    if (row < 0 || row >= kRows || seat < 0 || seat >= kSeatsPerRow) {
         return;
     }
     if (!hall[row][seat]) {
